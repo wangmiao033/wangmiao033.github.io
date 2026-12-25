@@ -132,8 +132,8 @@
     .wordmark { font-size:18px }
     .wordmark span { font-size:8px }
 
-    .contact { padding:8px 12px; font-size:13px }
-    .actions { gap:12px }
+    .contact { display:none }
+    .actions { gap:18px }
     #menu { display:grid; place-content:center; width:38px; height:44px; margin-right:-6px }
     nav { display:none; position:absolute; inset:100% 0 auto; background:#080f1afa; padding:12px 5% 22px; border-block:1px solid var(--rule); box-shadow:0 18px 24px #03071155 }
     nav.open { display:block }
@@ -170,8 +170,8 @@
     .kicker .orn:first-child { display:none }
   }
   @media (max-width:370px) {
-    .contact { padding:8px 9px; font-size:12px }
-    .actions { gap:7px }
+
+    .actions { gap:10px }
     .heading .orn { width:27px }
     h2 { font-size:30px }
     .launch { font-size:14px; gap:7px }
@@ -179,6 +179,19 @@
     .launch time { font-size:16px }
     .sub { gap:9px }
     .zh-title { font-size:17px }
+  }
+  .lang { display:flex; align-items:center; gap:7px; position:relative; height:44px; font-size:14px; font-weight:600 }
+  .lang:hover { color:var(--gold) }
+  .lang select { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; opacity:0; font-size:16px }
+  .lang:focus-within { outline:1px solid var(--gold); outline-offset:3px }
+  option { background:var(--night); color:white }
+  html[lang="zh-HK"] h1 { letter-spacing:.09em; line-height:1.35 }
+  html[lang="zh-HK"] .zh-title { font:500 1.14em var(--serif); letter-spacing:0 }
+  html[lang="zh-HK"] .pitch { max-width:min(24em,40vw) }
+  html[lang="zh-HK"] h3 { font-weight:600; line-height:1.45 }
+  @media (max-width:780px) {
+    html[lang="zh-HK"] .pitch { max-width:25em }
+    html[lang="zh-HK"] h1 { font-size:clamp(38px,12vw,66px) }
   }
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto }
@@ -200,14 +213,23 @@
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Panda Interact"><svg aria-hidden="true"><use href="#panda"/></svg><span class="wordmark">PANDA<span>INTERACT</span></span></a>
     <nav id="nav" aria-label="Main">
-      <a href="#product" aria-current="location">Our Game</a>
-      <a href="#business">Services</a>
-      <a href="#corporate">Company</a>
+      <a href="#product" aria-current="location" data-hk="旗下遊戲">Our Game</a>
+      <a href="#business" data-hk="業務範圍">Services</a>
+      <a href="#corporate" data-hk="公司簡介">Company</a>
     </nav>
     <div class="actions">
+      <label class="lang">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <span id="locale">EN</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+        <select aria-label="Language / 語言" id="language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-HK" lang="zh-HK">繁體中文</option>
+        </select>
+      </label>
       <a class="contact" href="mailto:wangmiao033@muse.ai">
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-        <span>Contact Us</span>
+        <span data-hk="聯絡我們">Contact Us</span>
       </a>
       <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
     </div>
@@ -217,46 +239,46 @@
   <section id="product" aria-labelledby="title">
     <div class="art" aria-hidden="true"></div>
     <div class="wrap intro">
-      <div class="kicker"><i class="orn"></i><span>Our debut title</span><i class="orn"></i></div>
-      <h1 id="title">Call of Immortality</h1>
-      <p class="sub"><span class="zh-title" lang="zh">一起来修仙</span><span>Russian Edition</span></p>
-      <p class="pitch">Join one of six sects, master alchemy and ascend to immortality in this idle xianxia RPG.</p>
+      <div class="kicker"><i class="orn"></i><span data-hk="首款遊戲">Our debut title</span><i class="orn"></i></div>
+      <h1 id="title" data-hk="一起來修仙">Call of Immortality</h1>
+      <p class="sub"><span class="zh-title" lang="zh" data-hk="Call of Immortality">一起来修仙</span><span data-hk="俄語版">Russian Edition</span></p>
+      <p class="pitch" data-hk="六大門派，擇一拜師。在這款放置式修仙手遊中煉丹、結交道友，渡劫飛升。">Join one of six sects, master alchemy and ascend to immortality in this idle xianxia RPG.</p>
       <div class="launch">
         <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg>
-        <time datetime="2026-12-30">2026.12.30</time><b aria-hidden="true"></b><span>RuStore Premiere</span>
+        <time datetime="2026-12-30">2026.12.30</time><b aria-hidden="true"></b><span data-hk="RuStore 首發">RuStore Premiere</span>
       </div>
       <a class="store" href="https://www.rustore.ru/catalog/app/com.pandainteract.immortalcall" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 30 30" width="22" height="22" fill="currentColor" style="fill:currentColor;stroke:none" aria-hidden="true"><path d="M2 8q0-2 2-1.6l4 1v11q0 3 3 3.8l9 2.3v1q0 2.2-2.3 1.6L4 23.7Q2 23 2 21ZM9.6 5Q9.6 3 12 3.5l11.5 3q2.4.6 2.4 3v12q0 2.4-2.4 1.8l-11.5-3q-2.4-.6-2.4-3zM18 .7l9.6 2.5q1.6.5 1.6 2.4V18q0 1.6-1.7 1.6V9.4q0-3.5-3.4-4.5l-7.8-2Q15 .1 18 .7"/></svg>
-        <span>View on RuStore</span><svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg>
+        <span data-hk="前往 RuStore">View on RuStore</span><svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg>
       </a>
     </div>
   </section>
   <section id="business" aria-labelledby="offer">
     <div class="wrap">
-      <div class="heading"><i class="orn"></i><h2 id="offer">What We Do</h2><i class="orn"></i></div>
+      <div class="heading"><i class="orn"></i><h2 id="offer" data-hk="業務範圍">What We Do</h2><i class="orn"></i></div>
       <div class="services">
         <article>
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M18 15c-7-1-11 4-13 13L2.5 41c-1 7 5 10 10 5l8-8h15l8 8c5 5 11 2 10-5L51 28c-2-9-6-14-13-13l-6 1h-8zM12 27h10m-5-5v10M28 15v-3c0-5 7-1 7-7"/>
             <circle cx="38" cy="29" r="2.3"/><circle cx="44" cy="23" r="2.3"/>
           </svg>
-          <h3>Mobile Game Development &amp; Publishing</h3>
-          <p>We build mobile games, test them with players and manage releases across mobile app stores.</p>
+          <h3 data-hk="手遊開發與發行">Mobile Game Development &amp; Publishing</h3>
+          <p data-hk="從玩法設計、玩家測試到各大應用商店上架，我們負責手機遊戲的開發與發行。">We build mobile games, test them with players and manage releases across mobile app stores.</p>
         </article>
         <article>
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M24 45A20 20 0 1 1 44 24M4 25h20M8 13q15 7 32 0M8 37q7-3 15-3M24 5c-13 9-13 31 0 40M24 5q7 5 8 16M24 5v17"/>
             <path d="M33 26h15a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-4v6l-8-6h-3a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5ZM34 34h13M34 39h8"/>
           </svg>
-          <h3>Localization &amp; Live Operations</h3>
-          <p>We adapt dialogue and interfaces for each language, plan seasonal events and respond to player feedback.</p>
+          <h3 data-hk="遊戲本地化與營運">Localization &amp; Live Operations</h3>
+          <p data-hk="我們按各地玩家的語言習慣調整對白和介面，策劃節日活動，並跟進玩家意見。">We adapt dialogue and interfaces for each language, plan seasonal events and respond to player feedback.</p>
         </article>
         <article>
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M28 3v5m0 0Q14 19 6 15l5 6h34l5-6Q42 19 28 8ZM15 21v5m26-5v5M15 26Q8 30 2 27l6 7h40l6-7q-6 3-13-1ZM12 34v13m5-13v13m22-13v13m5-13v13M7 47h42M3 51h50M24 47v-9h8v9"/>
           </svg>
-          <h3>China Market Entry</h3>
-          <p>We help overseas studios reach Chinese players through local store pages, creator partnerships and community management.</p>
+          <h3 data-hk="協助海外工作室進入中國市場">China Market Entry</h3>
+          <p data-hk="我們協助手遊及電腦遊戲工作室製作中文商店頁面，與當地內容創作者合作，並經營玩家社群。">We help overseas studios reach Chinese players through local store pages, creator partnerships and community management.</p>
         </article>
       </div>
     </div>
@@ -264,16 +286,16 @@
   <section id="corporate" aria-labelledby="company">
     <div class="wrap company">
       <div class="about">
-        <h2 id="company">About Panda Interact</h2>
-        <p>Panda Interact is a Hong Kong game developer and publisher. We work with studios bringing games to new markets, from the first localized build to ongoing updates.</p>
+        <h2 id="company" data-hk="關於熊動科技">About Panda Interact</h2>
+        <p data-hk="熊動科技是一家位於香港的遊戲開發及發行公司。我們與各地工作室合作，從首個本地化版本到推出後的持續更新，協助遊戲拓展新市場。">Panda Interact is a Hong Kong game developer and publisher. We work with studios bringing games to new markets, from the first localized build to ongoing updates.</p>
         <a href="mailto:wangmiao033@muse.ai">wangmiao033@muse.ai<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <dl>
         <dt lang="en">HONG KONG PANDA INTERACT LIMITED</dt>
         <dd lang="zh-HK">香港熊動科技有限公司</dd>
-        <dt>Business Registration No.</dt>
+        <dt data-hk="商業登記號碼">Business Registration No.</dt>
         <dd>75606897</dd>
-        <dt>Registered Address</dt>
+        <dt data-hk="註冊地址">Registered Address</dt>
         <dd lang="en">UNIT 2406B, 24/F, LOW BLOCK, GRAND MILLENNIUM PLAZA, 181 QUEEN'S RD CENTRAL, SHEUNG WAN, HK</dd>
       </dl>
     </div>
@@ -281,7 +303,7 @@
 </main>
 <footer class="wrap bottom">
   <span>© 2026 Panda Interact</span>
-  <a href="#top"><span>Back to top</span><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V2m-7 7 7-7 7 7"/></svg></a>
+  <a href="#top"><span data-hk="返回頁首">Back to top</span><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V2m-7 7 7-7 7 7"/></svg></a>
 </footer>
 <script>
   const menu = document.getElementById('menu');
@@ -308,7 +330,38 @@
   }
   addEventListener('scroll', highlight, {passive:true});
   addEventListener('resize', highlight);
-  highlight();
+  const language = document.getElementById('language');
+  const originalTitle = document.title;
+  const subtitle = document.querySelector('.zh-title');
+  const fields = Array.from(document.querySelectorAll('[data-hk]'), el => [el, el.textContent]);
+  function setLanguage(lang) {
+    const hk = lang === 'zh-HK';
+    document.documentElement.lang = lang;
+    document.title = hk ? '熊動科技 | 一起來修仙 · Call of Immortality' : originalTitle;
+    language.value = lang;
+    document.getElementById('locale').textContent = hk ? '繁中' : 'EN';
+    fields.forEach(([el, text]) => el.textContent = hk ? el.dataset.hk : text);
+    subtitle.lang = hk ? 'en' : 'zh-Hans';
+    menu.setAttribute('aria-label', hk ? '選單' : 'Menu');
+    nav.setAttribute('aria-label', hk ? '主導覽' : 'Main');
+    highlight();
+  }
+  function defaultLanguage() {
+    try {
+      const saved = localStorage.getItem('panda-language');
+      if (saved === 'en' || saved === 'zh-HK') return saved;
+    } catch {}
+    // Local hints only. No external location service or visitor tracking.
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}
+    const inHK = zone === 'Asia/Hong_Kong' || zone === 'Hongkong' || /-HK(?:-|$)/i.test(navigator.language);
+    return inHK ? 'zh-HK' : 'en';
+  }
+  language.addEventListener('change', () => {
+    setLanguage(language.value);
+    try { localStorage.setItem('panda-language', language.value) } catch {}
+  });
+  setLanguage(defaultLanguage());
 </script>
 </body>
 </html>
